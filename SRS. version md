@@ -1,0 +1,1895 @@
+# KC Clothing store – Offline Windows Desktop POS Management System
+
+## Software Requirements Specification (SRS)
+
+**SRS Version:** 2.0
+**Project Name:** KC Store – Offline Windows Desktop POS Management System
+**Application Type:** Offline Retail Point of Sale (POS) and Business Management System
+**Platform:** Windows Desktop
+**Primary OS:** Windows 10 / Windows 11
+**Business Type:** Retail Store
+**Database:** SQLite
+**Framework:** Flutter
+**Programming Language:** Dart
+**State Management:** Provider
+**Operating Mode:** 100% Offline
+
+---
+
+# 1. Project Overview
+
+## 1.1 Project Purpose
+
+KC Store – Offline Windows Desktop POS Management System is a professional retail Point of Sale application designed for real-world store operations.
+
+The application will run as a native-style Windows desktop application and will operate completely without an internet connection.
+
+The system will provide:
+
+* Fast POS billing
+* Product management
+* Inventory management
+* Customer management
+* Supplier management
+* Sales management
+* Payment processing
+* Invoice and receipt generation
+* Sales history
+* Expense tracking
+* Profit calculation
+* Business reports
+* Database backup and restore
+* Barcode scanning
+* Receipt printing
+
+All critical business data will be stored locally using SQLite.
+
+---
+
+# 2. Project Objectives
+
+The primary objectives are:
+
+1. Provide a fast and reliable desktop POS system.
+2. Allow store staff to process sales quickly.
+3. Maintain accurate product stock information.
+4. Automatically deduct stock after successful sales.
+5. Store complete sales history locally.
+6. Calculate discounts, taxes, revenue, and profit.
+7. Generate printable invoices and receipts.
+8. Support barcode-based product searching.
+9. Provide business reports without internet access.
+10. Protect business data through local database backup and restore.
+
+---
+
+# 3. Application Scope
+
+The application is designed specifically for a Windows desktop environment.
+
+## 3.1 Included Platforms
+
+* Windows 10
+* Windows 11
+
+## 3.2 Excluded Platforms
+
+The current version does NOT target:
+
+* Android
+* Android Tablet
+* iOS
+* macOS
+* Linux
+* Web Browser
+
+The project is strictly focused on Windows Desktop.
+
+---
+
+# 4. Technology Stack
+
+## 4.1 Application Framework
+
+* Flutter
+* Dart
+
+## 4.2 Database
+
+* SQLite
+* sqflite_common_ffi
+* path
+* path_provider
+
+## 4.3 State Management
+
+* Provider
+
+## 4.4 Utility Packages
+
+* intl
+* google_fonts
+* cupertino_icons
+
+## 4.5 Development Environment
+
+* Visual Studio Code
+* Flutter SDK
+* Dart SDK
+* Windows SDK
+* Git
+
+---
+
+# 5. Offline Architecture
+
+The application must work without an internet connection.
+
+```text
+                    KC STORE POS
+                         |
+                         v
+                Flutter Windows App
+                         |
+             +-----------+-----------+
+             |                       |
+             v                       v
+       Business Logic            User Interface
+             |                       |
+             +-----------+-----------+
+                         |
+                         v
+                  SQLite Database
+                  kc_store_pos.db
+```
+
+The application must NOT depend on:
+
+* Firebase
+* Firestore
+* Supabase
+* Cloud databases
+* REST APIs
+* Remote authentication servers
+* Internet-based services
+* Online synchronization
+
+---
+
+# 6. System Users
+
+## 6.1 Administrator / Store Manager
+
+The administrator can:
+
+* Add products
+* Edit products
+* Delete products
+* Manage categories
+* Update cost prices
+* Update selling prices
+* Adjust inventory
+* Manage customers
+* Manage suppliers
+* View sales history
+* View reports
+* View profit
+* Manage expenses
+* Configure tax settings
+* Configure store information
+* Backup database
+* Restore database
+* Manage users
+
+## 6.2 Cashier / POS Operator
+
+The cashier can:
+
+* Open POS register
+* Search products
+* Scan barcodes
+* Filter categories
+* Add products to cart
+* Change quantities
+* Remove cart items
+* Apply permitted discounts
+* Calculate taxes
+* Select payment method
+* Enter cash tendered
+* Calculate change
+* Complete transactions
+* Print receipts
+* View sales history
+* Reprint receipts
+
+Sensitive management operations should be restricted to administrators.
+
+---
+
+# 7. Application Startup
+
+Application startup flow:
+
+```text
+Launch Application
+        |
+        v
+Initialize Flutter
+        |
+        v
+Initialize SQLite FFI
+        |
+        v
+Open/Create kc_store_pos.db
+        |
+        v
+Run Database Migrations
+        |
+        v
+Load Local Configuration
+        |
+        v
+Initialize Providers
+        |
+        v
+Display Login Screen
+        |
+        v
+Authenticate Local User
+        |
+        v
+Open Dashboard
+```
+
+---
+
+# 8. Main Navigation
+
+The Windows desktop application will use a permanent left navigation sidebar.
+
+```text
+KC STORE
+
+Dashboard
+POS / Billing
+Products
+Categories
+Inventory
+Customers
+Suppliers
+Sales History
+Returns / Refunds
+Expenses
+Reports
+Settings
+Backup & Restore
+Logout
+```
+
+Recommended sidebar width:
+
+```text
+240px
+```
+
+The interface will be optimized for desktop keyboard and mouse interaction.
+
+---
+
+# 9. Dashboard Module
+
+The dashboard provides an overview of store performance.
+
+## 9.1 Dashboard Metrics
+
+Display:
+
+* Today's Revenue
+* Today's Transactions
+* Total Products
+* Low Stock Products
+* Total Customers
+* Total Saved Transactions
+* Gross Profit
+* Net Profit
+
+## 9.2 Recent Transactions
+
+Display:
+
+* Invoice Number
+* Date
+* Time
+* Payment Method
+* Number of Items
+* Total Amount
+* Print/Reprint button
+
+---
+
+# 10. Product Management
+
+## 10.1 Product Fields
+
+```text
+id
+name
+category
+price
+cost
+stockQuantity
+barcode
+iconName
+supplierId
+createdAt
+updatedAt
+```
+
+## 10.2 Features
+
+The administrator can:
+
+* Add product
+* Edit product
+* Delete product
+* Search product
+* Search by barcode
+* Filter by category
+* Update price
+* Update cost
+* Update stock
+* Assign supplier
+
+## 10.3 Product Validation
+
+Product name:
+
+* Required
+* Must not be empty
+
+Selling price:
+
+* Required
+* Must be >= 0
+
+Cost price:
+
+* Required
+* Must be >= 0
+
+Stock quantity:
+
+* Required
+* Must be >= 0
+
+Barcode:
+
+* Optional
+* Should be unique when provided
+
+---
+
+# 11. Category Management
+
+Categories will be stored locally.
+
+Examples:
+
+* Beverages
+* Bakery
+* Dairy
+* Snacks
+* Grocery
+* Household
+* General Merchandise
+
+Features:
+
+* Add category
+* Edit category
+* Delete category
+* Search category
+* Assign products to category
+
+The POS screen will display category filter buttons.
+
+---
+
+# 12. Customer Management
+
+## 12.1 Customer Fields
+
+```text
+id
+name
+phone
+email
+address
+createdAt
+updatedAt
+```
+
+## 12.2 Features
+
+* Add customer
+* Edit customer
+* Delete customer
+* Search customer
+* Select customer during checkout
+* View customer purchase history
+* View total customer purchases
+
+Customer selection may be optional for normal cash sales.
+
+---
+
+# 13. Supplier Management
+
+## 13.1 Supplier Fields
+
+```text
+id
+supplierName
+companyName
+phone
+email
+address
+createdAt
+updatedAt
+```
+
+## 13.2 Features
+
+* Add supplier
+* Edit supplier
+* Delete supplier
+* Search supplier
+* Assign supplier to products
+* View supplier information
+
+Supplier data will support inventory and cost management.
+
+---
+
+# 14. POS Billing Module
+
+The POS Register is the primary business operation.
+
+## 14.1 POS Workflow
+
+```text
+Search / Scan Product
+        |
+        v
+Select Product
+        |
+        v
+Add to Cart
+        |
+        v
+Change Quantity
+        |
+        v
+Apply Discount
+        |
+        v
+Calculate Tax
+        |
+        v
+Checkout
+        |
+        v
+Select Payment Method
+        |
+        v
+Confirm Payment
+        |
+        v
+Save Sale
+        |
+        v
+Deduct Stock
+        |
+        v
+Generate Invoice
+        |
+        v
+Print Receipt
+```
+
+---
+
+# 15. POS Interface
+
+Desktop layout:
+
+```text
++--------------------------------------------------------------+
+| Search / Barcode                                             |
++----------------------------------+---------------------------+
+|                                  | CART                      |
+| Category Filters                 |                           |
+|                                  | Product    Qty   Total    |
+| Product Grid                     | Product    Qty   Total    |
+|                                  | Product    Qty   Total    |
+| [Product] [Product] [Product]    |                           |
+|                                  | ------------------------- |
+| [Product] [Product] [Product]    | Subtotal                  |
+|                                  | Discount                  |
+|                                  | Tax                       |
+|                                  | TOTAL                     |
+|                                  |                           |
+|                                  | [ CHECKOUT ]              |
++----------------------------------+---------------------------+
+```
+
+---
+
+# 16. Cart Management
+
+Cart operations:
+
+* Add product
+* Increase quantity
+* Decrease quantity
+* Direct quantity update
+* Remove product
+* Clear cart
+* Apply item discount
+* Apply order discount
+
+## 16.1 Calculation
+
+```text
+Item Subtotal =
+(Unit Price × Quantity) - Item Discount
+```
+
+```text
+Subtotal =
+Sum of Item Subtotals
+```
+
+```text
+Tax =
+(Subtotal - Order Discount) × Tax Rate
+```
+
+```text
+Grand Total =
+Subtotal - Order Discount + Tax
+```
+
+The default tax rate can be configured in Settings.
+
+---
+
+# 17. Stock Validation
+
+Before checkout:
+
+```text
+Cart Quantity <= Available Stock
+```
+
+If the requested quantity exceeds stock:
+
+```text
+Insufficient Stock
+```
+
+The transaction must not be completed.
+
+Negative stock must never be allowed.
+
+---
+
+# 18. Payment Management
+
+Supported payment methods:
+
+1. Cash
+2. Card
+3. Digital
+
+## 18.1 Cash Payment
+
+Fields:
+
+```text
+Total Amount
+Amount Tendered
+Change
+```
+
+Formula:
+
+```text
+Change =
+Amount Tendered - Grand Total
+```
+
+The system must prevent completion if:
+
+```text
+Amount Tendered < Grand Total
+```
+
+Quick cash buttons:
+
+```text
+Exact
+10
+20
+50
+100
+500
+1000
+```
+
+The exact values may be configured according to store currency.
+
+## 18.2 Card Payment
+
+The system records:
+
+```text
+Payment Method = Card
+Amount Tendered = Grand Total
+Change = 0
+```
+
+## 18.3 Digital Payment
+
+The system records:
+
+```text
+Payment Method = Digital
+Amount Tendered = Grand Total
+Change = 0
+```
+
+The application does not require an online payment API.
+
+The cashier manually confirms the digital payment.
+
+---
+
+# 19. Sales Management
+
+Every completed transaction must be saved in SQLite.
+
+## 19.1 Sales Table
+
+```sql
+CREATE TABLE sales (
+    id TEXT PRIMARY KEY,
+    invoiceNumber TEXT NOT NULL UNIQUE,
+    customerId TEXT,
+    totalAmount REAL NOT NULL,
+    taxAmount REAL NOT NULL,
+    discountAmount REAL NOT NULL,
+    paymentMethod TEXT NOT NULL,
+    amountTendered REAL NOT NULL,
+    changeGiven REAL NOT NULL,
+    timestamp TEXT NOT NULL
+);
+```
+
+---
+
+# 20. Sale Items
+
+```sql
+CREATE TABLE sale_items (
+    id TEXT PRIMARY KEY,
+    saleId TEXT NOT NULL,
+    productId TEXT NOT NULL,
+    productName TEXT NOT NULL,
+    unitPrice REAL NOT NULL,
+    costPrice REAL NOT NULL,
+    quantity INTEGER NOT NULL,
+    subtotal REAL NOT NULL,
+    FOREIGN KEY (saleId)
+        REFERENCES sales(id)
+        ON DELETE CASCADE
+);
+```
+
+The product name, selling price, and cost price should be stored as snapshots.
+
+This prevents future product price changes from modifying historical sales records.
+
+---
+
+# 21. Inventory Management
+
+Inventory must be automatically synchronized with sales.
+
+## 21.1 Sale
+
+```text
+Current Stock - Sold Quantity
+```
+
+Example:
+
+```text
+Stock = 20
+Sold = 3
+
+New Stock = 17
+```
+
+## 21.2 Low Stock
+
+Default threshold:
+
+```text
+stockQuantity <= 5
+```
+
+Display:
+
+```text
+LOW STOCK
+```
+
+## 21.3 Out of Stock
+
+```text
+stockQuantity = 0
+```
+
+Display:
+
+```text
+OUT OF STOCK
+```
+
+---
+
+# 22. Stock Movement Tracking
+
+A stock movement table should record inventory changes.
+
+```sql
+CREATE TABLE stock_movements (
+    id TEXT PRIMARY KEY,
+    productId TEXT NOT NULL,
+    movementType TEXT NOT NULL,
+    quantity INTEGER NOT NULL,
+    referenceId TEXT,
+    note TEXT,
+    timestamp TEXT NOT NULL
+);
+```
+
+Movement types:
+
+```text
+SALE
+RESTOCK
+ADJUSTMENT
+RETURN
+```
+
+This provides a reliable inventory audit trail.
+
+---
+
+# 23. Database Transaction Integrity
+
+Checkout must use an atomic SQLite transaction.
+
+```dart
+await db.transaction((txn) async {
+
+    await txn.insert(
+        'sales',
+        sale.toMap(),
+    );
+
+    for (final item in sale.items) {
+
+        await txn.insert(
+            'sale_items',
+            item.toMap(),
+        );
+
+        await txn.rawUpdate(
+            '''
+            UPDATE products
+            SET stockQuantity = stockQuantity - ?
+            WHERE id = ?
+            ''',
+            [
+                item.quantity,
+                item.productId,
+            ],
+        );
+    }
+});
+```
+
+If any operation fails:
+
+```text
+ROLLBACK
+```
+
+No partial sale must remain in the database.
+
+---
+
+# 24. Invoice System
+
+Every completed transaction generates a unique invoice number.
+
+Format:
+
+```text
+INV-YYYYMMDD-HHMMSS-MILLIS
+```
+
+Example:
+
+```text
+INV-20260826-151530-125
+```
+
+The invoice number must be unique.
+
+---
+
+# 25. Receipt System
+
+The system generates a printable receipt after successful checkout.
+
+Example:
+
+```text
+========================================
+              KC STORE
+        Offline POS System
+========================================
+
+Invoice: INV-20260826-151530-125
+Date: 26 Aug 2026
+Time: 03:15 PM
+Payment: Cash
+
+----------------------------------------
+Item                  Qty       Amount
+----------------------------------------
+Coffee                 2        800.00
+Milk                   1        300.00
+Bread                  2        600.00
+----------------------------------------
+
+Subtotal                       1700.00
+Discount                         50.00
+Tax                             132.00
+----------------------------------------
+TOTAL                          1782.00
+
+Tendered                       2000.00
+Change                          218.00
+
+========================================
+       Thank you for shopping!
+========================================
+```
+
+---
+
+# 26. Receipt Features
+
+* Receipt preview
+* Print
+* Reprint
+* Copy receipt
+* Save as PDF
+* A4 invoice
+* Thermal receipt format
+
+---
+
+# 27. Sales History
+
+Sales History must provide:
+
+* Invoice number
+* Customer
+* Date
+* Time
+* Payment method
+* Item count
+* Total amount
+* Print receipt
+* View transaction details
+
+Sorting:
+
+```text
+Newest → Oldest
+```
+
+---
+
+# 28. Sales Filters
+
+Supported filters:
+
+* Today
+* Yesterday
+* This Week
+* This Month
+* Custom Date Range
+* Payment Method
+
+Payment filters:
+
+```text
+All
+Cash
+Card
+Digital
+```
+
+---
+
+# 29. Return / Refund Management
+
+The system should support basic returns.
+
+Workflow:
+
+```text
+Search Invoice
+      |
+      v
+Open Sale
+      |
+      v
+Select Product
+      |
+      v
+Enter Return Quantity
+      |
+      v
+Confirm Refund
+      |
+      v
+Increase Stock
+      |
+      v
+Record Return
+```
+
+Returned quantity must not exceed originally sold quantity.
+
+---
+
+# 30. Expense Management
+
+The system will record store operating expenses.
+
+## 30.1 Expense Fields
+
+```text
+id
+category
+description
+amount
+date
+createdAt
+```
+
+Example categories:
+
+* Rent
+* Electricity
+* Water
+* Salary
+* Transport
+* Supplies
+* Maintenance
+* Other
+
+---
+
+# 31. Profit Calculation
+
+The application must calculate profit using product cost prices.
+
+## 31.1 Revenue
+
+```text
+Gross Revenue =
+Total Sales Revenue
+```
+
+## 31.2 COGS
+
+```text
+COGS =
+Cost Price × Quantity Sold
+```
+
+## 31.3 Gross Profit
+
+```text
+Gross Profit =
+Gross Revenue - COGS
+```
+
+## 31.4 Net Profit
+
+```text
+Net Profit =
+Gross Profit - Operating Expenses
+```
+
+---
+
+# 32. Reports
+
+The Reports module will provide offline business reports.
+
+## 32.1 Sales Report
+
+* Total sales
+* Transaction count
+* Revenue
+* Average transaction value
+
+## 32.2 Inventory Report
+
+* Total products
+* Available stock
+* Low stock products
+* Out of stock products
+
+## 32.3 Financial Report
+
+* Revenue
+* Tax collected
+* Discounts
+* Cash sales
+* Card sales
+* Digital sales
+* COGS
+* Gross profit
+* Expenses
+* Net profit
+
+## 32.4 Product Report
+
+* Best-selling products
+* Category sales
+* Product quantity sold
+* Product revenue
+* Product profit
+
+---
+
+# 33. Report Filters
+
+Reports support:
+
+```text
+Today
+Yesterday
+This Week
+This Month
+Custom Date Range
+```
+
+Additional filters:
+
+```text
+Category
+Payment Method
+Product
+```
+
+---
+
+# 34. Database Schema
+
+The database name is:
+
+```text
+kc_store_pos.db
+```
+
+Main tables:
+
+```text
+users
+categories
+products
+customers
+suppliers
+sales
+sale_items
+stock_movements
+expenses
+returns
+return_items
+settings
+```
+
+---
+
+# 35. Products Table
+
+```sql
+CREATE TABLE products (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    price REAL NOT NULL,
+    cost REAL NOT NULL,
+    stockQuantity INTEGER NOT NULL DEFAULT 0,
+    barcode TEXT UNIQUE,
+    iconName TEXT,
+    supplierId TEXT,
+    createdAt TEXT NOT NULL,
+    updatedAt TEXT NOT NULL
+);
+```
+
+---
+
+# 36. Customers Table
+
+```sql
+CREATE TABLE customers (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    phone TEXT,
+    email TEXT,
+    address TEXT,
+    createdAt TEXT NOT NULL,
+    updatedAt TEXT NOT NULL
+);
+```
+
+---
+
+# 37. Suppliers Table
+
+```sql
+CREATE TABLE suppliers (
+    id TEXT PRIMARY KEY,
+    supplierName TEXT NOT NULL,
+    companyName TEXT,
+    phone TEXT,
+    email TEXT,
+    address TEXT,
+    createdAt TEXT NOT NULL,
+    updatedAt TEXT NOT NULL
+);
+```
+
+---
+
+# 38. Expenses Table
+
+```sql
+CREATE TABLE expenses (
+    id TEXT PRIMARY KEY,
+    category TEXT NOT NULL,
+    description TEXT,
+    amount REAL NOT NULL,
+    date TEXT NOT NULL,
+    createdAt TEXT NOT NULL
+);
+```
+
+---
+
+# 39. Settings
+
+Store settings should include:
+
+```text
+storeName
+storeAddress
+storePhone
+storeEmail
+currency
+taxRate
+lowStockThreshold
+receiptFooter
+invoicePrefix
+```
+
+All settings are stored locally.
+
+---
+
+# 40. Backup and Restore
+
+The application must provide database backup and restore.
+
+## 40.1 Backup
+
+Backup file format:
+
+```text
+KCStore_Backup_YYYY_MM_DD_HHMMSS.db
+```
+
+Example:
+
+```text
+KCStore_Backup_2026_08_26_151530.db
+```
+
+The user can save the backup to:
+
+* Desktop
+* Documents
+* USB drive
+* External storage
+
+## 40.2 Restore
+
+Restore workflow:
+
+```text
+Select Backup File
+       |
+       v
+Confirmation
+       |
+       v
+Close Active Database
+       |
+       v
+Restore Database
+       |
+       v
+Restart / Reload Application
+```
+
+A confirmation warning must be displayed before replacing current data.
+
+---
+
+# 41. Local Database Location
+
+The database should be stored in the Windows application data directory rather than inside the Flutter project folder.
+
+Example:
+
+```text
+Windows User AppData
+        |
+        v
+KC Store
+        |
+        v
+Database
+        |
+        v
+kc_store_pos.db
+```
+
+This allows application updates without unnecessarily deleting business data.
+
+---
+
+# 42. Barcode Support
+
+The system must support USB barcode scanners.
+
+Most USB barcode scanners operate as keyboard input devices.
+
+Workflow:
+
+```text
+Scan Barcode
+     |
+     v
+Barcode Input
+     |
+     v
+Search SQLite
+     |
+     v
+Product Found
+     |
+     v
+Add Product To Cart
+```
+
+The system must also allow manual barcode entry.
+
+---
+
+# 43. Keyboard Shortcuts
+
+Desktop POS should support keyboard shortcuts.
+
+Suggested shortcuts:
+
+```text
+F1  → POS
+F2  → Product Search
+F3  → New Customer
+F4  → Checkout
+F5  → Refresh
+F6  → Sales History
+F7  → Inventory
+F8  → Reports
+F9  → Print
+ESC → Close Dialog
+```
+
+Exact shortcuts may be adjusted during implementation.
+
+---
+
+# 44. UI Design
+
+The application should use a professional desktop-oriented interface.
+
+## Color Palette
+
+Primary:
+
+```text
+#1E293B
+```
+
+Accent:
+
+```text
+#3B82F6
+```
+
+POS Action:
+
+```text
+#10B981
+```
+
+Warning:
+
+```text
+#F59E0B
+```
+
+Error:
+
+```text
+#EF4444
+```
+
+Background:
+
+```text
+#F8FAFC
+```
+
+Cards:
+
+```text
+#FFFFFF
+```
+
+---
+
+# 45. Responsive Desktop Layout
+
+The current version targets Windows Desktop.
+
+The interface should support:
+
+* 1280×720
+* 1366×768
+* 1600×900
+* 1920×1080
+
+The UI must remain usable on different desktop resolutions.
+
+Mobile-specific navigation is not required.
+
+---
+
+# 46. Application Architecture
+
+Recommended architecture:
+
+```text
+kc_store_pos/
+│
+├── lib/
+│   ├── main.dart
+│   │
+│   ├── database/
+│   │   └── db_helper.dart
+│   │
+│   ├── models/
+│   │   ├── product.dart
+│   │   ├── sale.dart
+│   │   ├── sale_item.dart
+│   │   ├── customer.dart
+│   │   ├── supplier.dart
+│   │   ├── expense.dart
+│   │   └── stock_movement.dart
+│   │
+│   ├── providers/
+│   │   ├── product_provider.dart
+│   │   ├── cart_provider.dart
+│   │   ├── sales_provider.dart
+│   │   ├── customer_provider.dart
+│   │   ├── inventory_provider.dart
+│   │   └── expense_provider.dart
+│   │
+│   ├── screens/
+│   │   ├── login_screen.dart
+│   │   ├── main_navigation_screen.dart
+│   │   ├── dashboard_screen.dart
+│   │   ├── pos_screen.dart
+│   │   ├── products_screen.dart
+│   │   ├── categories_screen.dart
+│   │   ├── inventory_screen.dart
+│   │   ├── customers_screen.dart
+│   │   ├── suppliers_screen.dart
+│   │   ├── sales_history_screen.dart
+│   │   ├── returns_screen.dart
+│   │   ├── expenses_screen.dart
+│   │   ├── reports_screen.dart
+│   │   └── settings_screen.dart
+│   │
+│   ├── widgets/
+│   │   ├── sidebar.dart
+│   │   ├── product_card.dart
+│   │   ├── cart_panel.dart
+│   │   ├── checkout_dialog.dart
+│   │   ├── receipt_dialog.dart
+│   │   └── stat_card.dart
+│   │
+│   ├── services/
+│   │   ├── receipt_service.dart
+│   │   ├── printer_service.dart
+│   │   └── backup_service.dart
+│   │
+│   └── utils/
+│       ├── app_theme.dart
+│       ├── db_initializer.dart
+│       └── formatters.dart
+│
+├── assets/
+│   ├── images/
+│   └── icons/
+│
+├── test/
+│
+├── pubspec.yaml
+└── README.md
+```
+
+---
+
+# 47. Provider Architecture
+
+## ProductProvider
+
+Responsibilities:
+
+* Load products
+* Search products
+* Filter categories
+* Add product
+* Edit product
+* Delete product
+* Update inventory
+
+## CartProvider
+
+Responsibilities:
+
+* Add to cart
+* Remove from cart
+* Increase quantity
+* Decrease quantity
+* Apply item discount
+* Apply order discount
+* Calculate subtotal
+* Calculate tax
+* Calculate grand total
+
+## SalesProvider
+
+Responsibilities:
+
+* Checkout
+* Save sale
+* Save sale items
+* Update stock
+* Load sales history
+* Calculate revenue
+* Load reports
+
+---
+
+# 48. Error Handling
+
+The application must handle errors without crashing.
+
+## Stock Errors
+
+```text
+Insufficient stock.
+```
+
+## Payment Errors
+
+```text
+Amount tendered is insufficient.
+```
+
+## Database Errors
+
+```text
+Unable to save transaction.
+Please try again.
+```
+
+## Validation Errors
+
+```text
+Product name is required.
+Selling price must be greater than or equal to zero.
+```
+
+All errors should be displayed using user-friendly dialogs or notifications.
+
+---
+
+# 49. Security
+
+The application must:
+
+* Use local authentication
+* Hash user passwords
+* Validate user input
+* Restrict administrator functions
+* Prevent negative inventory
+* Use parameterized SQL queries
+* Protect database transactions
+* Avoid storing plain-text passwords
+
+The system does not expose the SQLite database through a network service.
+
+---
+
+# 50. Reliability
+
+The system must:
+
+* Preserve data after application restart
+* Use SQLite transactions for checkout
+* Prevent partial transactions
+* Prevent duplicate invoice numbers
+* Prevent negative stock
+* Recover gracefully from database errors
+* Maintain historical sale price snapshots
+
+---
+
+# 51. Performance Requirements
+
+Target performance:
+
+```text
+Product search:
+< 50 ms
+
+POS product filtering:
+< 100 ms
+
+Normal SQLite checkout:
+< 200 ms
+
+Navigation:
+Instant / near-instant
+
+Application startup:
+Fast local startup
+```
+
+Performance targets may vary depending on hardware and database size.
+
+---
+
+# 52. Testing Requirements
+
+## 52.1 Product Testing
+
+Test:
+
+* Add product
+* Edit product
+* Delete product
+* Search product
+* Barcode search
+* Category filtering
+* Invalid price
+* Invalid stock
+
+## 52.2 POS Testing
+
+Test:
+
+* Add item
+* Increase quantity
+* Decrease quantity
+* Remove item
+* Apply discount
+* Calculate tax
+* Calculate total
+
+## 52.3 Payment Testing
+
+Test:
+
+* Exact cash
+* Overpayment
+* Insufficient payment
+* Card payment
+* Digital payment
+
+## 52.4 Inventory Testing
+
+Test:
+
+* Stock deduction
+* Restocking
+* Stock adjustment
+* Low stock
+* Out of stock
+* Negative stock prevention
+
+## 52.5 Sales Testing
+
+Test:
+
+* Sale creation
+* Invoice generation
+* Sales history
+* Receipt printing
+* Reprinting
+
+## 52.6 Backup Testing
+
+Test:
+
+* Database backup
+* Database restore
+* Backup validation
+* Data persistence after restore
+
+---
+
+# 53. Installation Requirements
+
+The final application should be distributed as a Windows installer.
+
+Example:
+
+```text
+KC-Store-POS-Setup.exe
+```
+
+Installation flow:
+
+```text
+Run Installer
+      |
+      v
+Accept Installation
+      |
+      v
+Install KC Store POS
+      |
+      v
+Create Desktop Shortcut
+      |
+      v
+Launch Application
+```
+
+---
+
+# 54. Final Desktop Application Flow
+
+```text
+                 KC STORE POS
+                      |
+                      v
+             Windows Desktop App
+                      |
+                      v
+                    Login
+                      |
+                      v
+                  Dashboard
+                      |
+       +--------------+--------------+
+       |              |              |
+       v              v              v
+      POS         Inventory       Reports
+       |
+       v
+    Products
+       |
+       v
+     Cart
+       |
+       v
+   Checkout
+       |
+       v
+    Payment
+       |
+       v
+   SQLite Transaction
+       |
+       +----------+
+       |          |
+       v          v
+   Save Sale   Deduct Stock
+       |
+       v
+    Invoice
+       |
+       v
+  Print Receipt
+```
+
+---
+
+# 55. Final Database Relationship
+
+```text
+                    CUSTOMERS
+                        |
+                        |
+                        v
+                      SALES
+                        |
+                        |
+                        v
+                   SALE_ITEMS
+                        |
+                        |
+                        v
+                    PRODUCTS
+                        |
+             +----------+----------+
+             |                     |
+             v                     v
+        CATEGORIES             SUPPLIERS
+
+PRODUCTS
+   |
+   v
+STOCK_MOVEMENTS
+
+SALES
+   |
+   v
+RETURNS
+   |
+   v
+RETURN_ITEMS
+
+EXPENSES
+   |
+   v
+REPORTS
+```
+
+---
+
+# 56. Future Enhancements
+
+The following features are outside the initial Windows offline version:
+
+* Multi-branch synchronization
+* Cloud backup
+* Online database synchronization
+* WhatsApp integration
+* SMS integration
+* Customer loyalty points
+* Advanced purchase orders
+* Supplier payment tracking
+* Multi-terminal synchronization
+* Online ordering
+* E-commerce integration
+
+These may be added in future versions.
+
+---
+
+# 57. Development Rules
+
+1. Use Flutter and Dart.
+2. Target Windows Desktop only.
+3. Use SQLite for local persistence.
+4. Use `sqflite_common_ffi` for Windows.
+5. Use Provider for state management.
+6. Do not use Firebase.
+7. Do not use Supabase.
+8. Do not use REST APIs.
+9. Do not require internet access.
+10. Use atomic SQLite transactions for checkout.
+11. Validate all user inputs.
+12. Prevent negative inventory.
+13. Preserve historical sale prices.
+14. Generate unique invoice numbers.
+15. Provide backup and restore.
+16. Keep database logic separate from UI.
+17. Keep business logic inside providers/services.
+18. Use reusable widgets.
+19. Provide professional Windows desktop UI.
+20. Build the final application as a Windows executable/installer.
+
+---
+
+# 58. Final System Definition
+
+**KC Store – Offline Windows Desktop POS Management System v2.0** is a professional offline retail Point of Sale and business management application built with Flutter, Dart, Provider, and SQLite.
+
+The application is specifically designed for Windows Desktop and operates without an internet connection.
+
+The system provides:
+
+* POS Billing
+* Product Management
+* Category Management
+* Inventory Management
+* Customer Management
+* Supplier Management
+* Sales Management
+* Payment Management
+* Invoice Generation
+* Receipt Printing
+* Sales History
+* Returns and Refunds
+* Expense Management
+* Profit Calculation
+* Business Reports
+* Barcode Scanning
+* Database Backup
+* Database Restore
+* Local User Authentication
+* Role-based Permissions
+
+All critical business operations and data storage are performed locally through SQLite.
+
+**Target Output:**
+
+```text
+KC Store POS
+     ↓
+Windows Desktop Application
+     ↓
+KC-Store-POS-Setup.exe
+     ↓
+Offline Business POS System
+```
+
+**SRS Version:** 2.0
+**Platform:** Windows Desktop
+**Mode:** 100% Offline
+**Database:** SQLite
+**Framework:** Flutter
+**Language:** Dart
